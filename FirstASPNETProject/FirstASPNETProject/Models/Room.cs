@@ -1,9 +1,12 @@
 ﻿namespace ASP_MVC.Models
 {
+    using System.Text.Json.Serialization;
     public class Room
     {
         private int capacity;
-        public int Id { get; set; }
+
+        [JsonInclude]
+        public int Id { get; private set; }
         public string Number { get; set; }
         public int Capacity
         {
@@ -18,6 +21,8 @@
         }
         public double Floor { get; set; }
         public bool HasComputers { get; set; }
+
+        public Room() { }
 
         public Room(int id, string number, int capacity, double floor, bool hasComputers)
         {

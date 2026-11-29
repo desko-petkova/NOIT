@@ -1,0 +1,24 @@
+[
+  {
+    "Id": 1,
+    "Capacity": 28,
+    "Number": "A1",
+    "Floor": 3,
+    "HasComputers": false
+  },
+  {
+    "Id": 2,
+    "Number": "K3",
+    "Capacity": 16,
+    "Floor": 1,
+    "HasComputers": true
+  },
+  {
+    "Id": 3,
+    "Number": "Physics",
+    "Capacity": 28,
+    "Floor": 2,
+    "HasComputers": false
+  }
+]
+
