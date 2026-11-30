@@ -33,8 +33,13 @@ namespace ASP_MVC.Controllers
             List<Room> comp = rooms.Where(r => r.HasComputers).ToList();
 
             return View("Index",comp);
-        } 
+        }
 
+        [HttpGet]
+        public IActionResult CreateRoom()
+        {
+            return View();
+        }
 
 
     }

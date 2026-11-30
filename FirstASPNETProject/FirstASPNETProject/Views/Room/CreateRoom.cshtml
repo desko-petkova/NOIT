@@ -1,0 +1,31 @@
+﻿@model Room
+
+<form action="/submit-endpoint" method="POST">
+    <!-- Textbox 1 -->
+    <div class="form-group">
+        <label for="input1">First Field</label>
+        <input type="text" class="form-control" id="input1" name="field1" placeholder="Enter first value">
+    </div>
+
+    <!-- Textbox 2 -->
+    <div class="form-group">
+        <label for="input2">Second Field</label>
+        <input type="text" class="form-control" id="input2" name="field2" placeholder="Enter second value">
+    </div>
+
+    <!-- Textbox 3 -->
+    <div class="form-group">
+        <label for="input3">Third Field</label>
+        <input type="text" class="form-control" id="input3" name="field3" placeholder="Enter third value">
+    </div>
+
+    <!-- Checkbox -->
+    <div class="checkbox">
+        <label>
+            <input type="checkbox" name="agree" value="1"> Check me out
+        </label>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
