@@ -1,24 +1,30 @@
 [
   {
     "Id": 1,
-    "Capacity": 28,
     "Number": "A1",
     "Floor": 3,
+    "Capacity": 28,
     "HasComputers": false
   },
   {
     "Id": 2,
     "Number": "K3",
-    "Capacity": 16,
     "Floor": 1,
+    "Capacity": 16,
     "HasComputers": true
   },
   {
     "Id": 3,
     "Number": "Physics",
-    "Capacity": 28,
     "Floor": 2,
+    "Capacity": 28,
     "HasComputers": false
+  },
+  {
+    "Id": 4,
+    "Number": "K6",
+    "Floor": 3,
+    "Capacity": 23,
+    "HasComputers": true
   }
 ]
-

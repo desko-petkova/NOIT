@@ -1,0 +1,76 @@
+﻿@model Room
+
+<div class="container mt-5" style="max-width: 600px;">
+
+    <h3 class="mb-4">Редактиране на кабинет</h3>
+
+    <form asp-controller="Rooms"
+          asp-action="EditRoom"
+          method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <input asp-for="Id" type="hidden">
+
+        <div class="mb-3">
+            <label asp-for="Number" class="form-label">
+                Име на кабинет
+            </label>
+            <input asp-for="Number" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Floor" class="form-label">
+                Етаж
+            </label>
+            <input asp-for="Floor" type="number"
+                   step="0.5" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Capacity" class="form-label">
+                Капацитет
+            </label>
+            <input asp-for="Capacity" class="form-control">
+        </div>
+
+        <div class="mb-4">
+            <div class="form-check">
+                <input asp-for="HasComputers"
+                       class="form-check-input">
+                <label asp-for="HasComputers"
+                       class="form-check-label">
+                    Компютри
+                </label>
+            </div>
+
+            <div class="form-check">
+                <input asp-for="HasInteractiveBoard"
+                       class="form-check-input">
+                <label asp-for="HasInteractiveBoard"
+                       class="form-check-label">
+                    Интерактивна дъска
+                </label>
+            </div>
+
+            <div class="form-check">
+                <input asp-for="HasTV"
+                       class="form-check-input">
+                <label asp-for="HasTV"
+                       class="form-check-label">
+                    Телевизор
+                </label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Запази промените
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Отказ
+        </a>
+
+    </form>
+</div>

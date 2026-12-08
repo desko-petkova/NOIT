@@ -28,6 +28,16 @@
             File.WriteAllText(filePath, json);
         }
 
+        public void Add(Room r)
+        {
+            List<Room> rooms = GetAll();
+
+            if (rooms.Count == 0) r.Id = 1;
+            else r.Id = rooms.Max(x => x.Id) + 1;
+
+            rooms.Add(r);
+            Save(rooms);
+        }
 
 
     }

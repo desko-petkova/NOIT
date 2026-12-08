@@ -4,10 +4,11 @@
     <h3 class="mb-4">Добавяне на кабинет</h3>
 
     <div asp-validation-summary="All" class="text-danger"></div>
-    <form asp-controller="Rooms" asp-action="CreateRoom" method="post">
+    <form asp-controller="Room" asp-action="CreateRoom" method="post">
         <div class="mb-3">
             <label asp-for="Number" class="form-label">Име на кабинет</label>
             <input asp-for="Number" class="form-control">
+            
         </div>
         <div class="mb-3">
             <label asp-for="Floor" class="form-label">Етаж</label>

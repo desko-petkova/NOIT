@@ -41,6 +41,20 @@ namespace ASP_MVC.Controllers
             return View();
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult CreateRoom(Room room)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(room);
+            }
+
+            repository.Add(room);
+
+            return RedirectToAction("Index");
+        }
+
 
     }
 }
