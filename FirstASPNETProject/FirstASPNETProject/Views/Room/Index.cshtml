@@ -20,6 +20,7 @@
             <th scope="col">Капацитет</th>
             <th scope="col">Етаж</th>
             <th scope="col">Компютри</th>
+            <th scope="col">Действие</th>
         </tr>
     </thead>
     @foreach(var r in Model)
@@ -31,6 +32,21 @@
                 <td>@r.Capacity</td>
                 <td>@r.Floor</td>
                 <td>@(r.HasComputers? "Да" : "Не")</td>
+                <td>
+                    <a asp-controller="Room"
+                       asp-action="EditRoom"
+                       asp-route-id="@r.Id"
+                       class="btn btn-warning btn-sm">
+                        Редактирай
+                    </a>
+
+                    <a asp-controller="Room"
+                       asp-action="DeleteRoom"
+                       asp-route-id="@r.Id"
+                       class="btn btn-danger btn-sm">
+                        Изтрий
+                    </a>
+                </td>
             </tr>
 
         </tbody>

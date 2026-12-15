@@ -28,14 +28,57 @@
             File.WriteAllText(filePath, json);
         }
 
-        public void Add(Room r)
+        public void Add(Room room)
         {
             List<Room> rooms = GetAll();
 
-            if (rooms.Count == 0) r.Id = 1;
-            else r.Id = rooms.Max(x => x.Id) + 1;
+            room.Id = rooms.Count == 0 ? 1 : rooms.Max(r => r.Id) + 1;
+            rooms.Add(room);
+            Save(rooms);
+        }
 
-            rooms.Add(r);
+
+        public Room? GetById(int id)
+        {
+            List<Room> rooms = GetAll();
+
+            return rooms.FirstOrDefault(r => r.Id == id);
+        }
+
+        public void Update(Room room)
+        {
+            List<Room> rooms = GetAll();
+
+            Room? existingRoom = rooms.FirstOrDefault(r => r.Id == room.Id);
+
+            if (existingRoom == null)
+            {
+                throw new InvalidOperationException("Кабинетът не е намерен.");
+            }
+
+            existingRoom.Number = room.Number;
+            existingRoom.Floor = room.Floor;
+            existingRoom.Capacity = room.Capacity;
+            existingRoom.HasComputers = room.HasComputers;
+            //existingRoom.HasInteractiveBoard = room.HasInteractiveBoard;
+            //existingRoom.HasTV = room.HasTV;
+
+            Save(rooms);
+        }
+
+        public void Delete(int id)
+        {
+            List<Room> rooms = GetAll();
+
+            Room? room = rooms.FirstOrDefault(r => r.Id == id);
+
+            if (room == null)
+            {
+                throw new InvalidOperationException("Кабинетът не е намерен.");
+            }
+
+            rooms.Remove(room);
+
             Save(rooms);
         }
 

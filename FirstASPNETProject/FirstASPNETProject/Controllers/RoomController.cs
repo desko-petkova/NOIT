@@ -55,6 +55,67 @@ namespace ASP_MVC.Controllers
             return RedirectToAction("Index");
         }
 
+        [HttpGet]
+        public IActionResult EditRoom(int id)
+        {
+            Room? room = repository.GetById(id);
+
+            if (room == null)
+            {
+                return NotFound();
+            }
+
+            return View(room);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult EditRoom(Room room)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(room);
+            }
+
+            if (repository.GetById(room.Id) == null)
+            {
+                return NotFound();
+            }
+
+            repository.Update(room);
+
+            return RedirectToAction("Index");
+        }
+
+
+        [HttpGet]
+        public IActionResult DeleteRoom(int id)
+        {
+            Room? room = repository.GetById(id);
+
+            if (room == null)
+            {
+                return NotFound();
+            }
+
+            return View(room);
+        }
+
+        [HttpPost]
+        [ActionName("DeleteRoom")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteRoomConfirmed(int id)
+        {
+            if (repository.GetById(id) == null)
+            {
+                return NotFound();
+            }
+
+            repository.Delete(id);
+
+            return RedirectToAction("Index");
+        }
+
 
     }
 }

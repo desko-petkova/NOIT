@@ -4,7 +4,7 @@
 
     <h3 class="mb-4">Редактиране на кабинет</h3>
 
-    <form asp-controller="Rooms"
+    <form asp-controller="Room"
           asp-action="EditRoom"
           method="post">
 
@@ -45,23 +45,7 @@
                 </label>
             </div>
 
-            <div class="form-check">
-                <input asp-for="HasInteractiveBoard"
-                       class="form-check-input">
-                <label asp-for="HasInteractiveBoard"
-                       class="form-check-label">
-                    Интерактивна дъска
-                </label>
-            </div>
-
-            <div class="form-check">
-                <input asp-for="HasTV"
-                       class="form-check-input">
-                <label asp-for="HasTV"
-                       class="form-check-label">
-                    Телевизор
-                </label>
-            </div>
+            
         </div>
 
         <button type="submit" class="btn btn-primary">
